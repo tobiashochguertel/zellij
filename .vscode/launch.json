@@ -9,7 +9,7 @@
         "args": ["build", "--bin", "zellij"],
         "filter": { "name": "zellij", "kind": "bin" }
       },
-      "args": ["--debug"],
+      "args": ["--debug", "--session", "zellij-inspect"],
       "env": {
         "ZELLIJ_SOCKET_DIR": "/tmp/zellij-inspect",
         "RUST_BACKTRACE": "1"

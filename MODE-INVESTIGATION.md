@@ -63,8 +63,11 @@ to replace it at every call site (`grep -rn 'InputMode::iter()' --include='*.rs'
 
 ## Build and run notes
 
-- Toolchain is pinned by `rust-toolchain.toml` (1.95.0 at this commit); rustup
-  installs it on first use.
+- Toolchain is pinned by `rust-toolchain.toml` (1.95.0 at this commit). On this
+  machine `cargo` and `rustc` from `PATH` are Homebrew 1.99.0 (via the `mbx`
+  shim) and the environment sets `RUSTUP_TOOLCHAIN=1.96.0`, which overrides the
+  file pin. The workspace requires `rust-version = "1.95"`, so 1.99.0 compiles
+  it; the pin matters for CI reproducibility, not for inspection.
 - Build needs `protoc` (installed: `/opt/homebrew/bin/protoc`).
 - VS Code: recommended extensions are rust-analyzer, CodeLLDB, Even Better TOML.
   Tasks include workspace check, utils check, tests, clippy, fmt.
