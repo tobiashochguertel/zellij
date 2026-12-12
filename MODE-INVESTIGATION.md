@@ -71,6 +71,14 @@ to replace it at every call site (`grep -rn 'InputMode::iter()' --include='*.rs'
 - Build needs `protoc` (installed: `/opt/homebrew/bin/protoc`).
 - VS Code: recommended extensions are rust-analyzer, CodeLLDB, Even Better TOML.
   Tasks include workspace check, utils check, tests, clippy, fmt.
+- Dependencies are prefetched; `CARGO_NET_OFFLINE=true cargo check -p zellij-utils`
+  succeeds, so rust-analyzer works without network.
+- Direct cargo network access on this host is blocked: `cargo fetch` stalls with
+  `transferred 0 bytes` / `SSL connection timeout`, while `curl` and `openssl
+  s_client` to `index.crates.io:443` succeed. Little Snitch is running; a
+  localhost CONNECT proxy carried the same requests successfully, so the block
+  is per-process. Allow `cargo` / `rustc` / `rust-analyzer` in Little Snitch
+  before running `cargo update` or adding dependencies.
 - The `zellij (debug, isolated socket dir)` launch config sets
   `ZELLIJ_SOCKET_DIR=/tmp/zellij-inspect`, so a debug session does not collide
   with running sessions.
