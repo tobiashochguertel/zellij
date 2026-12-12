@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "lldb",
+      "request": "launch",
+      "name": "zellij (debug, isolated socket dir)",
+      "cargo": {
+        "args": ["build", "--bin", "zellij"],
+        "filter": { "name": "zellij", "kind": "bin" }
+      },
+      "args": ["--debug"],
+      "env": {
+        "ZELLIJ_SOCKET_DIR": "/tmp/zellij-inspect",
+        "RUST_BACKTRACE": "1"
+      },
+      "cwd": "${workspaceFolder}",
+      "terminal": "integrated",
+      "sourceLanguages": ["rust"]
+    },
+    {
+      "type": "lldb",
+      "request": "attach",
+      "name": "attach to zellij-server (pick process)",
+      "pid": "${command:pickProcess}",
+      "sourceLanguages": ["rust"]
+    }
+  ]
+}
