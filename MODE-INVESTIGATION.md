@@ -73,12 +73,12 @@ to replace it at every call site (`grep -rn 'InputMode::iter()' --include='*.rs'
   Tasks include workspace check, utils check, tests, clippy, fmt.
 - Dependencies are prefetched; `CARGO_NET_OFFLINE=true cargo check -p zellij-utils`
   succeeds, so rust-analyzer works without network.
-- Direct cargo network access on this host is blocked: `cargo fetch` stalls with
-  `transferred 0 bytes` / `SSL connection timeout`, while `curl` and `openssl
-  s_client` to `index.crates.io:443` succeed. Little Snitch is running; a
-  localhost CONNECT proxy carried the same requests successfully, so the block
-  is per-process. Allow `cargo` / `rustc` / `rust-analyzer` in Little Snitch
-  before running `cargo update` or adding dependencies.
+- Direct cargo network access works when someone is at the desk. The first
+  prefetch attempt stalled with `transferred 0 bytes` / `SSL connection timeout`
+  while the machine was unattended; Little Snitch is running and asks for new
+  processes. After approval, `cargo search serde` and `cargo update --dry-run`
+  complete in ~6 s. If a fetch stalls again while unattended, approve the Little
+  Snitch prompt (or allow `cargo` / `rustc` / `rust-analyzer` once) and retry.
 - The `zellij (debug, isolated socket dir)` launch config sets
   `ZELLIJ_SOCKET_DIR=/tmp/zellij-inspect`, so a debug session does not collide
   with running sessions.
