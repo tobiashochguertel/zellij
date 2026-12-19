@@ -181,7 +181,7 @@ fn start_terminal_app(
     request: &zellij_utils::app_control::OpenWindowRequest,
 ) -> Result<(), String> {
     use std::process::{Command, Stdio};
-    let program = std::env::current_exe()
+    let program = zellij_utils::shared::current_program()
         .map_err(|e| format!("Zellij could not find its own program file: {}", e))?;
     let mut command = Command::new(program);
     command.arg("terminal");
@@ -821,6 +821,7 @@ pub(crate) fn start_client(opts: CliArgs) {
                     Box::new(os_input.clone()),
                     &remote_target,
                     config_options.client_async_worker_tasks,
+                    config_options.nested_session_host_check.unwrap_or(true),
                 ) {
                     Ok(next) => next,
                     Err(e) => {
@@ -918,6 +919,7 @@ pub(crate) fn start_client(opts: CliArgs) {
                     args.ca_cert.clone(),
                     args.insecure,
                     config_options.client_async_worker_tasks,
+                    config_options.nested_session_host_check.unwrap_or(true),
                 ) {
                     eprintln!("{}", e);
                     std::process::exit(2);
